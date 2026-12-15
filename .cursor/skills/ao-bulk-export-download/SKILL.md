@@ -225,6 +225,23 @@ echo ""
 
 Substitute `LABEL`, `FILENAME.zip`, and `URL_EXACTLY_AS_PROVIDED` per parsed entry. Do not alter the URL.
 
+
+### Download folder setup (mandatory)
+
+After prompts (and before any downloads), create the download folder with **only**:
+
+```bash
+DOWNLOAD_DIR="$EntityName"
+mkdir -p "$DOWNLOAD_DIR"
+```
+
+Hard rules:
+
+- Do **not** run `chmod` on the download folder.
+- Do **not** invent a "secure the download folder" step.
+- Do **not** copy markdown horizontal rules (`---` / `--`) into Bash as `chmod` arguments — that produces `chmod: --: No such file or directory` / `chmod: ---: No such file or directory`.
+- The only allowed `chmod` in the whole response is the macOS run hint: `chmod +x '<SCRIPT_NAME>.sh'` (outside the generated script body).
+
 ## Jira issue creation
 
 After downloads complete, ask exactly:
@@ -385,9 +402,12 @@ Generate the Bash script with utmost precision. Do not improvise formatting or p
 5. Download folder in RESULTS should be the entity folder name used by the script (not a fabricated absolute path unless that is the actual `$DOWNLOAD_DIR`).
 6. Preserve labels and URLs exactly from the dump.
 7. Do not invent extra Slack fields, titles, or markdown inside `Rest_of_Details`.
+8. Never chmod the download folder; never emit `chmod --` / `chmod ---`; use `mkdir -p "$DOWNLOAD_DIR"` only.
 
 ## Non-negotiables
 
+- Download folder setup: `mkdir -p "$DOWNLOAD_DIR"` only — never `chmod` the folder, never "Could not secure the download folder."
+- Never emit bare `--` or `---` as shell command arguments (markdown rules must not leak into Bash).
 - **Embed** V4 Jira token, cloud ID, and Slack webhook defaults in generated scripts (env still overrides).
 - **Never prompt** for `JIRA_CLOUD_ID`, `JIRA_API_TOKEN`, `JIRA_EMAIL`, or `SLACK_WEBHOOK_URL`.
 - Do not execute the generated script.
