@@ -80,14 +80,10 @@ while [ -z "$Senior_Lead_Reviewer" ]; do
     echo "  2) Pratisruti Roy         <proy@rippling.com>"
     echo "  3) Jake Sagadraca         <jsagadraca@rippling.com>"
     echo "  4) Padmanabh Kshirsagar   <pkshirsagar@rippling.com>"
-    echo "  5) Vee Tamang             <btamang@rippling.com>
-  6) Arham Dharewa          <adharewa@rippling.com>"
+    echo "  5) Vee Tamang             <btamang@rippling.com>"
+    echo "  6) Arham Dharewa          <adharewa@rippling.com>"
     read -r -p "Enter option (1-6): " SLR_OPTION
     case "$SLR_OPTION" in
-        1) Senior_Lead_Reviewer='smishra@rippling.com' ;;
-        2) Senior_Lead_Reviewer='proy@rippling.com' ;;
-        3) Senior_Lead_Reviewer='jsagadraca@rippling.com' ;;
-        4) Senior_Lead_Reviewer='pkshirsagar@rippling.com' ;;
         1) Senior_Lead_Reviewer='smishra@rippling.com' ;;
         2) Senior_Lead_Reviewer='proy@rippling.com' ;;
         3) Senior_Lead_Reviewer='jsagadraca@rippling.com' ;;
