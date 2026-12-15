@@ -1,4 +1,4 @@
-# AO Bulk Export → Jira + Slack Webhook (V4)
+# AO Bulk Export → Jira + Slack Webhook (V5)
 
 ## Architecture
 
@@ -58,5 +58,6 @@ Both are independent. Skipping Jira sets `Jira_link=n/a` and still allows Slack.
 | 3 | Jake Sagadraca | jsagadraca@rippling.com |
 | 4 | Padmanabh Kshirsagar | pkshirsagar@rippling.com |
 | 5 | Vee Tamang | btamang@rippling.com |
+| 6 | Arham Dharewa | adharewa@rippling.com |
 
 Do **not** also create a Jira issue from the Slack workflow (duplicates). Display `{Jira_link}` and remove the red JIRA button.

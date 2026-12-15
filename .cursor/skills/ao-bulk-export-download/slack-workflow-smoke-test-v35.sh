@@ -3,13 +3,13 @@
 set -e
 
 ##############################################
-# AO Bulk Export — Slack/Jira Smoke Test (V4)
+# AO Bulk Export — Slack/Jira Smoke Test (V5)
 #
 # Created by: Arham Dharewa
 #
 # Does NOT download files.
-# Prompts include Senior Lead Reviewer (1-5).
-# Creates Jira only if operator answers yes (token: env → Keychain → V4 default),
+# Prompts include Senior Lead Reviewer (1-6).
+# Creates Jira only if operator answers yes (token: env → Keychain → V5 default),
 # asks Slack yes/no, POSTs webhook only when Slack = yes.
 ##############################################
 
@@ -62,7 +62,7 @@ build_slack_workflow_payload() {
 }
 
 echo -e "${CYAN}==========================================${NC}"
-echo -e "${CYAN}AO Slack/Jira Smoke Test V4${NC}"
+echo -e "${CYAN}AO Slack/Jira Smoke Test V5${NC}"
 echo -e "${CYAN}==========================================${NC}"
 echo ""
 
@@ -80,15 +80,21 @@ while [ -z "$Senior_Lead_Reviewer" ]; do
     echo "  2) Pratisruti Roy         <proy@rippling.com>"
     echo "  3) Jake Sagadraca         <jsagadraca@rippling.com>"
     echo "  4) Padmanabh Kshirsagar   <pkshirsagar@rippling.com>"
-    echo "  5) Vee Tamang             <btamang@rippling.com>"
-    read -r -p "Enter option (1-5): " SLR_OPTION
+    echo "  5) Vee Tamang             <btamang@rippling.com>
+  6) Arham Dharewa          <adharewa@rippling.com>"
+    read -r -p "Enter option (1-6): " SLR_OPTION
     case "$SLR_OPTION" in
         1) Senior_Lead_Reviewer='smishra@rippling.com' ;;
         2) Senior_Lead_Reviewer='proy@rippling.com' ;;
         3) Senior_Lead_Reviewer='jsagadraca@rippling.com' ;;
         4) Senior_Lead_Reviewer='pkshirsagar@rippling.com' ;;
+        1) Senior_Lead_Reviewer='smishra@rippling.com' ;;
+        2) Senior_Lead_Reviewer='proy@rippling.com' ;;
+        3) Senior_Lead_Reviewer='jsagadraca@rippling.com' ;;
+        4) Senior_Lead_Reviewer='pkshirsagar@rippling.com' ;;
         5) Senior_Lead_Reviewer='btamang@rippling.com' ;;
-        *) echo -e "${YELLOW}Invalid option. Please enter 1-5.${NC}" ;;
+        6) Senior_Lead_Reviewer='adharewa@rippling.com' ;;
+        *) echo -e "${YELLOW}Invalid option. Please enter 1-6.${NC}" ;;
     esac
 done
 
